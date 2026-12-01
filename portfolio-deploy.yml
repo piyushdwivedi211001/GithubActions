@@ -1,0 +1,45 @@
+
+name: Portfolio
+
+on:
+   push:
+       branches: [main]
+
+permissions:
+    pages: write
+    id-token: write
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        environment:
+            name: github-pages
+            url: ${{steps.deployment.outputs.page_url}}
+        steps:
+        #get access to the your portfolio code via pre-built actions
+        #clones or checks out the code where this workflow is written 
+        #step1
+
+        - name: Checkout Code
+          uses: actions/checkout@v4
+
+        #Setup github pages
+        #step2
+
+        - name: Setup Github Pages
+          uses: actions/configure-pages@v4
+
+        #static code artifacts
+        #step3
+
+        - name: upload static files
+          uses: actions/upload-pages-artifact@v4
+          with:
+              path: "."
+
+
+          #make page live
+
+        - name: Deploy to Github Pages
+          uses: actions/deploy-pages@v4
