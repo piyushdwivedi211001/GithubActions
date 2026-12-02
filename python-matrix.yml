@@ -1,0 +1,32 @@
+name: Python lint  #lint is a kind of checkig syntax , following the best practises of code !!
+on:
+  push:
+    branches: [main]
+  
+
+  jobs:
+     validate:
+        runs-on: ubuntu-latest
+        
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v4
+
+    
+            - name: Set up Python 3.13
+              uses: actions/setup-python@v5
+              with:
+                  python-version: '3.13'
+
+              
+            - name: Install dependencies
+              run: pip install -r requirements.txt
+
+
+            - name: run linter
+              run: flake8 app.py
+
+
+
+
+            
