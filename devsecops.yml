@@ -13,6 +13,7 @@ jobs:
 
     depedency-scan:
            uses: ./.github/workflows/depedency-scan.yml
+           secrets: inherit
 
     docker-lint:
         uses: ./.github/workflows/docker-lint.yml
