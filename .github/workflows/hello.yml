@@ -3,9 +3,10 @@ name: hello
 
 # runs on a trigger 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
 
 #these are jobs inside the workflow 
 jobs:

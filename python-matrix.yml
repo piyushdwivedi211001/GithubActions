@@ -1,7 +1,8 @@
 name: Python lint  #lint is a kind of checkig syntax , following the best practises of code !!
 on:
-  push:
-    branches: [main]
+workflow_dispatch:
+  # push:
+  #   branches: [main]
   
 
   jobs:
