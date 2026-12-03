@@ -5,12 +5,14 @@ on:
 
   jobs:
     deploy:
-      runs-on: ubuntu-latest
-      steps:
+     
+
         - name: SSh to prod server
           uses: appleboy/ssh-action@v1.0.3
           with:
             host: ${{ secrets.EC2_SSH_HOST }}
             username: ${{ secrets.EC2_SSH_USER }}
             key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-            script: 
+            script: |
+                echo "Deploying the app to prod server"
+                mkdir devops
